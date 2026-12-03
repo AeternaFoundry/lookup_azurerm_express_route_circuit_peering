@@ -15,6 +15,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.express_route_circuit_peering_lookup : (
+        contains(["AzurePrivatePeering", "AzurePublicPeering", "MicrosoftPeering"], v.peering_type)
+      )
+    ])
+    error_message = "must be one of: AzurePrivatePeering, AzurePublicPeering, MicrosoftPeering"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.express_route_circuit_peering_lookup : (
         length(v.express_route_circuit_name) > 0
       )
     ])
@@ -44,6 +52,13 @@ EOT
     ])
     error_message = "[from resourcegroups.ValidateName: invalid when len(value) == 0]"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.express_route_circuit_peering_lookup : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
 }
 
