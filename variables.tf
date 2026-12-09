@@ -5,12 +5,18 @@ Required:
     - express_route_circuit_name
     - peering_type
     - resource_group_name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     express_route_circuit_name = string
     peering_type               = string
     resource_group_name        = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
