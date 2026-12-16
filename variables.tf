@@ -24,7 +24,7 @@ EOT
         contains(["AzurePrivatePeering", "AzurePublicPeering", "MicrosoftPeering"], v.peering_type)
       )
     ])
-    error_message = "must be one of: AzurePrivatePeering, AzurePublicPeering, MicrosoftPeering"
+    error_message = "must be one of: \"AzurePrivatePeering\", \"AzurePublicPeering\", \"MicrosoftPeering\""
   }
   validation {
     condition = alltrue([
